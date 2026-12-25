@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <radialGradient id="hTopWash" cx="50%" cy="-8%" r="58%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#312e81" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#090a0f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hFarWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.09"/>
+      <stop offset="62%" stop-color="#d97706" stop-opacity="0.025"/>
+      <stop offset="100%" stop-color="#090a0f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hFarIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.10"/>
+      <stop offset="62%" stop-color="#4f46e5" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#090a0f" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="hDofDisc" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="650">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <filter id="hDofFirefly" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="650">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes floatA {
+      0%, 100% { opacity: 0.25; transform: translate(0px, 0px); }
+      50%      { opacity: 0.95; transform: translate(6px, -10px); }
+    }
+    @keyframes floatB {
+      0%, 100% { opacity: 0.18; transform: translate(0px, 6px); }
+      50%      { opacity: 0.88; transform: translate(-6px, -8px); }
+    }
+    @keyframes blinkA {
+      0%, 100% { opacity: 0.08; transform: translate(0px, 0px); }
+      46%      { opacity: 0.96; transform: translate(4px, -10px); }
+    }
+    @keyframes blinkB {
+      0%, 100% { opacity: 0.06; transform: translate(0px, 4px); }
+      54%      { opacity: 0.90; transform: translate(-5px, -8px); }
+    }
+    .d1 { animation: floatA 9.0s ease-in-out -1.0s infinite; }
+    .d2 { animation: floatB 11.2s ease-in-out -4.1s infinite; }
+    .d3 { animation: floatA 12.6s ease-in-out -6.5s infinite; }
+    .d4 { animation: floatB 9.8s ease-in-out -2.7s infinite; }
+    .f1 { animation: blinkA 6.2s ease-in-out -0.7s infinite; }
+    .f2 { animation: blinkB 7.6s ease-in-out -3.2s infinite; }
+    .f3 { animation: blinkA 8.8s ease-in-out -5.0s infinite; }
+    .f4 { animation: blinkB 5.6s ease-in-out -1.9s infinite; }
+    .screen circle { mix-blend-mode: screen; }
+    @media (prefers-reduced-motion: reduce) {
+      .d1, .d2, .d3, .d4, .f1, .f2, .f3, .f4 { animation: none; opacity: 0.55; }
+    }
+  </style>
+
+  <rect width="1600" height="900" fill="#090a0f"/>
+  <ellipse cx="800" cy="30" rx="860" ry="400" fill="url(#hTopWash)"/>
+
+  <ellipse cx="320"  cy="170" rx="260" ry="190" fill="url(#hFarIris)"/>
+  <ellipse cx="820"  cy="120" rx="280" ry="180" fill="url(#hFarWarm)"/>
+  <ellipse cx="1290" cy="180" rx="260" ry="190" fill="url(#hFarIris)"/>
+
+  <!-- Sparse flat-filled photographic aperture bokeh discs across upper Home canvas -->
+  <g filter="url(#hDofDisc)" class="screen">
+    <circle class="d1" cx="170"  cy="135" r="20" fill="#fbbf24" fill-opacity="0.24"/>
+    <circle class="d4" cx="222"  cy="172" r="14" fill="#a594ff" fill-opacity="0.24"/>
+    <circle class="d2" cx="385"  cy="105" r="16" fill="#7dd3fc" fill-opacity="0.22"/>
+    <circle class="d3" cx="560"  cy="210" r="21" fill="#fde68a" fill-opacity="0.22"/>
+    <circle class="d1" cx="615"  cy="242" r="14" fill="#a594ff" fill-opacity="0.22"/>
+    <circle class="d2" cx="790"  cy="115" r="17" fill="#7dd3fc" fill-opacity="0.20"/>
+    <circle class="d4" cx="980"  cy="175" r="19" fill="#fbbf24" fill-opacity="0.24"/>
+    <circle class="d3" cx="1175" cy="118" r="16" fill="#a594ff" fill-opacity="0.24"/>
+    <circle class="d1" cx="1340" cy="165" r="20" fill="#fde68a" fill-opacity="0.22"/>
+    <circle class="d2" cx="1445" cy="128" r="15" fill="#7dd3fc" fill-opacity="0.20"/>
+    <circle class="d3" cx="290"  cy="345" r="15" fill="#7dd3fc" fill-opacity="0.18"/>
+    <circle class="d4" cx="1310" cy="335" r="16" fill="#a594ff" fill-opacity="0.18"/>
+  </g>
+
+  <!-- Tiny twinkling fireflies -->
+  <g filter="url(#hDofFirefly)" class="screen">
+    <circle class="f1" cx="120"  cy="235" r="3.0" fill="#fef3c7" fill-opacity="0.72"/>
+    <circle class="f3" cx="310"  cy="185" r="2.6" fill="#e0e7ff" fill-opacity="0.65"/>
+    <circle class="f2" cx="465"  cy="140" r="3.2" fill="#fde68a" fill-opacity="0.72"/>
+    <circle class="f4" cx="685"  cy="175" r="2.6" fill="#bae6fd" fill-opacity="0.68"/>
+    <circle class="f1" cx="875"  cy="95"  r="3.2" fill="#fef3c7" fill-opacity="0.74"/>
+    <circle class="f2" cx="1075" cy="225" r="2.8" fill="#fde68a" fill-opacity="0.70"/>
+    <circle class="f3" cx="1255" cy="135" r="3.0" fill="#e0e7ff" fill-opacity="0.68"/>
+    <circle class="f4" cx="1485" cy="245" r="2.8" fill="#fef3c7" fill-opacity="0.70"/>
+  </g>
+</svg>

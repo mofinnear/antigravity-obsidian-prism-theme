@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="lBokehIris" cx="42%" cy="38%" r="54%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#6366f1" stop-opacity="0.14"/>
+      <stop offset="88%" stop-color="#6366f1" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lBokehCyan" cx="44%" cy="36%" r="54%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/>
+      <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.12"/>
+      <stop offset="88%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lBokehWarm" cx="40%" cy="40%" r="54%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.12"/>
+      <stop offset="88%" stop-color="#f59e0b" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="lDofMid" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+  <style>
+    @keyframes bokehFloat {
+      0%, 100% { opacity: 0.40; transform: translate(0px, 0px) scale(0.96); }
+      50%      { opacity: 0.90; transform: translate(6px, -8px) scale(1.04); }
+    }
+    .b1 { animation: bokehFloat 9.6s ease-in-out -1.2s infinite; transform-box: fill-box; transform-origin: center; }
+    .b2 { animation: bokehFloat 11.4s ease-in-out -4.5s infinite; transform-box: fill-box; transform-origin: center; }
+    .b3 { animation: bokehFloat 8.8s ease-in-out -2.9s infinite; transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: reduce) {
+      .b1, .b2, .b3 { animation: none; opacity: 0.55; }
+    }
+  </style>
+  <rect width="1600" height="900" fill="#f7f8fb"/>
+  <g filter="url(#lDofMid)">
+    <circle class="b1" cx="95"   cy="145" r="34" fill="url(#lBokehWarm)"/>
+    <circle class="b3" cx="150"  cy="178" r="28" fill="url(#lBokehIris)"/>
+    <circle class="b2" cx="115"  cy="410" r="36" fill="url(#lBokehCyan)"/>
+    <circle class="b1" cx="168"  cy="655" r="34" fill="url(#lBokehIris)"/>
+    <circle class="b2" cx="1495" cy="140" r="36" fill="url(#lBokehCyan)"/>
+    <circle class="b1" cx="1442" cy="175" r="28" fill="url(#lBokehWarm)"/>
+    <circle class="b3" cx="1505" cy="430" r="32" fill="url(#lBokehIris)"/>
+    <circle class="b2" cx="1465" cy="685" r="36" fill="url(#lBokehWarm)"/>
+  </g>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="glassRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#a594ff" stop-opacity="0.07"/>
+      <stop offset="80%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.11"/>
+    </linearGradient>
+
+    <!-- Smooth top fade so side rails dissolve under the title bar without crossing scrolled text -->
+    <linearGradient id="topFadeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="2%" stop-color="#000000"/>
+      <stop offset="13%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <mask id="topFade" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1000">
+      <rect x="0" y="0" width="900" height="1000" fill="url(#topFadeGrad)"/>
+    </mask>
+
+    <!-- Primary moonlight-iris orb -->
+    <radialGradient id="lightAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.95"/>
+      <stop offset="18%" stop-color="#c4b5fd" stop-opacity="0.76"/>
+      <stop offset="46%" stop-color="#818cf8" stop-opacity="0.32"/>
+      <stop offset="76%" stop-color="#38bdf8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lightBloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0e7ff" stop-opacity="0.54"/>
+      <stop offset="32%" stop-color="#a594ff" stop-opacity="0.30"/>
+      <stop offset="68%" stop-color="#6366f1" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Opposite-diagonal cool moonlight-ice orb -->
+    <radialGradient id="lightAuraCool" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.90"/>
+      <stop offset="18%" stop-color="#7dd3fc" stop-opacity="0.72"/>
+      <stop offset="46%" stop-color="#818cf8" stop-opacity="0.30"/>
+      <stop offset="76%" stop-color="#a594ff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#a594ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lightBloomCool" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.48"/>
+      <stop offset="34%" stop-color="#38bdf8" stop-opacity="0.26"/>
+      <stop offset="68%" stop-color="#6366f1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Blur radii sized strictly within the 24-unit side inset (3 * 7.2 = 21.6 < 24) -->
+    <filter id="softBlur" filterUnits="userSpaceOnUse" x="0" y="0" width="900" height="1000">
+      <feGaussianBlur stdDeviation="4.2"/>
+    </filter>
+    <filter id="wideBlur" filterUnits="userSpaceOnUse" x="0" y="0" width="900" height="1000">
+      <feGaussianBlur stdDeviation="7.2"/>
+    </filter>
+
+    <!-- Open-top rounded U-frame: sits outside text bullets, curves smoothly at the bottom -->
+    <mask id="rimSharp" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1000">
+      <rect x="24" y="-32" width="852" height="1004" rx="26" ry="26"
+            fill="none" stroke="#ffffff" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+    </mask>
+    <mask id="rimGlow" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1000">
+      <rect x="24" y="-32" width="852" height="1004" rx="26" ry="26"
+            fill="none" stroke="#ffffff" stroke-width="5.5" filter="url(#softBlur)"/>
+    </mask>
+    <mask id="rimBloom" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1000">
+      <rect x="24" y="-32" width="852" height="1004" rx="26" ry="26"
+            fill="none" stroke="#ffffff" stroke-width="10" filter="url(#wideBlur)"/>
+    </mask>
+  </defs>
+
+  <style>
+    @keyframes orbitLight {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .spinner {
+      transform-origin: 450px 500px;
+      animation: orbitLight 14s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+    }
+  </style>
+
+  <g mask="url(#topFade)">
+    <!-- Always-on 1px hairline glass rim (open at top, rounded at bottom) -->
+    <rect x="24" y="-32" width="852" height="1004" rx="26" ry="26"
+          fill="none" stroke="url(#glassRim)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+
+    <!-- Wide diffused atmospheric bloom -->
+    <g mask="url(#rimBloom)" opacity="0.62">
+      <g class="spinner">
+        <circle cx="450" cy="18" r="320" fill="url(#lightBloom)"/>
+        <circle cx="450" cy="982" r="320" fill="url(#lightBloomCool)"/>
+      </g>
+    </g>
+
+    <!-- Mid-range soft optical glow -->
+    <g mask="url(#rimGlow)" opacity="0.84">
+      <g class="spinner">
+        <circle cx="450" cy="18" r="280" fill="url(#lightAura)"/>
+        <circle cx="450" cy="982" r="280" fill="url(#lightAuraCool)"/>
+      </g>
+    </g>
+
+    <!-- Crisp specular highlight on the 1.4px bevel -->
+    <g mask="url(#rimSharp)">
+      <g class="spinner">
+        <circle cx="450" cy="18" r="260" fill="url(#lightAura)"/>
+        <circle cx="450" cy="982" r="260" fill="url(#lightAuraCool)"/>
+      </g>
+    </g>
+  </g>
+</svg>

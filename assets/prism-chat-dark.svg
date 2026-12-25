@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Pure vector deep obsidian ambient depth (zero compression artifacts) -->
+    <radialGradient id="topWash" cx="50%" cy="-14%" r="60%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.09"/>
+      <stop offset="60%" stop-color="#1e1b4b" stop-opacity="0.025"/>
+      <stop offset="100%" stop-color="#090a0f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="farWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.07"/>
+      <stop offset="60%" stop-color="#d97706" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#090a0f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="farIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.08"/>
+      <stop offset="60%" stop-color="#4f46e5" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#090a0f" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Optical lens blur filters on flat-filled discs = authentic photographic bokeh, zero eyeballs -->
+    <filter id="dofDisc" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <filter id="dofFirefly" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes floatA {
+      0%, 100% { opacity: 0.22; transform: translate(0px, 0px); }
+      50%      { opacity: 0.92; transform: translate(5px, -9px); }
+    }
+    @keyframes floatB {
+      0%, 100% { opacity: 0.16; transform: translate(0px, 5px); }
+      50%      { opacity: 0.85; transform: translate(-6px, -7px); }
+    }
+    @keyframes blinkA {
+      0%, 100% { opacity: 0.08; transform: translate(0px, 0px); }
+      45%      { opacity: 0.95; transform: translate(4px, -10px); }
+    }
+    @keyframes blinkB {
+      0%, 100% { opacity: 0.06; transform: translate(0px, 4px); }
+      55%      { opacity: 0.88; transform: translate(-5px, -8px); }
+    }
+    .d1 { animation: floatA 9.2s ease-in-out -1.1s infinite; }
+    .d2 { animation: floatB 11.4s ease-in-out -4.3s infinite; }
+    .d3 { animation: floatA 12.8s ease-in-out -6.7s infinite; }
+    .d4 { animation: floatB 10.1s ease-in-out -2.9s infinite; }
+    .f1 { animation: blinkA 6.4s ease-in-out -0.8s infinite; }
+    .f2 { animation: blinkB 7.8s ease-in-out -3.4s infinite; }
+    .f3 { animation: blinkA 8.9s ease-in-out -5.2s infinite; }
+    .f4 { animation: blinkB 5.8s ease-in-out -2.1s infinite; }
+    .screen circle { mix-blend-mode: screen; }
+    @media (prefers-reduced-motion: reduce) {
+      .d1, .d2, .d3, .d4, .f1, .f2, .f3, .f4 { animation: none; opacity: 0.5; }
+    }
+  </style>
+
+  <!-- Pure deep obsidian canvas -->
+  <rect width="1600" height="900" fill="#090a0f"/>
+  <rect width="1600" height="900" fill="url(#topWash)"/>
+
+  <!-- Subtle far atmospheric washes in outer margins -->
+  <ellipse cx="140"  cy="230" rx="220" ry="200" fill="url(#farWarm)"/>
+  <ellipse cx="180"  cy="690" rx="240" ry="210" fill="url(#farIris)"/>
+  <ellipse cx="1460" cy="250" rx="230" ry="210" fill="url(#farIris)"/>
+  <ellipse cx="1420" cy="680" rx="220" ry="200" fill="url(#farWarm)"/>
+
+  <!-- Sparse flat-filled photographic aperture bokeh discs (GPU 60fps, left & right outer margins only) -->
+  <g filter="url(#dofDisc)" class="screen">
+    <!-- Left margin -->
+    <circle class="d1" cx="96"   cy="155" r="18" fill="#fbbf24" fill-opacity="0.22"/>
+    <circle class="d3" cx="145"  cy="192" r="13" fill="#a594ff" fill-opacity="0.24"/>
+    <circle class="d2" cx="72"   cy="385" r="22" fill="#7dd3fc" fill-opacity="0.18"/>
+    <circle class="d4" cx="178"  cy="340" r="14" fill="#fde68a" fill-opacity="0.20"/>
+    <circle class="d1" cx="122"  cy="605" r="19" fill="#a594ff" fill-opacity="0.22"/>
+    <circle class="d2" cx="88"   cy="755" r="15" fill="#fbbf24" fill-opacity="0.22"/>
+    <circle class="d3" cx="215"  cy="790" r="12" fill="#7dd3fc" fill-opacity="0.18"/>
+
+    <!-- Right margin -->
+    <circle class="d2" cx="1498" cy="148" r="20" fill="#7dd3fc" fill-opacity="0.20"/>
+    <circle class="d1" cx="1442" cy="186" r="14" fill="#fde68a" fill-opacity="0.22"/>
+    <circle class="d4" cx="1522" cy="415" r="18" fill="#a594ff" fill-opacity="0.22"/>
+    <circle class="d3" cx="1412" cy="368" r="13" fill="#fbbf24" fill-opacity="0.20"/>
+    <circle class="d1" cx="1485" cy="645" r="21" fill="#fbbf24" fill-opacity="0.20"/>
+    <circle class="d2" cx="1430" cy="692" r="14" fill="#a594ff" fill-opacity="0.22"/>
+    <circle class="d4" cx="1510" cy="805" r="15" fill="#7dd3fc" fill-opacity="0.18"/>
+  </g>
+
+  <!-- Tiny crisp-soft twinkling firefly sparks -->
+  <g filter="url(#dofFirefly)" class="screen">
+    <circle class="f1" cx="185"  cy="118" r="3.2" fill="#fef3c7" fill-opacity="0.72"/>
+    <circle class="f3" cx="115"  cy="295" r="2.6" fill="#e0e7ff" fill-opacity="0.65"/>
+    <circle class="f2" cx="230"  cy="475" r="3.0" fill="#fde68a" fill-opacity="0.68"/>
+    <circle class="f4" cx="68"   cy="545" r="2.5" fill="#bae6fd" fill-opacity="0.65"/>
+    <circle class="f1" cx="165"  cy="715" r="3.2" fill="#fef3c7" fill-opacity="0.70"/>
+    <circle class="f2" cx="1375" cy="122" r="3.0" fill="#fef3c7" fill-opacity="0.70"/>
+    <circle class="f4" cx="1480" cy="290" r="2.6" fill="#bae6fd" fill-opacity="0.65"/>
+    <circle class="f1" cx="1365" cy="520" r="3.2" fill="#fde68a" fill-opacity="0.68"/>
+    <circle class="f3" cx="1528" cy="575" r="2.5" fill="#e0e7ff" fill-opacity="0.65"/>
+    <circle class="f2" cx="1395" cy="775" r="3.0" fill="#fef3c7" fill-opacity="0.70"/>
+  </g>
+</svg>
