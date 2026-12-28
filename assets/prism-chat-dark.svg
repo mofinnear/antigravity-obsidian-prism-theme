@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <!-- Pure vector deep obsidian ambient depth (zero compression artifacts) -->
     <radialGradient id="topWash" cx="50%" cy="-14%" r="60%">
       <stop offset="0%" stop-color="#6366f1" stop-opacity="0.09"/>
       <stop offset="60%" stop-color="#1e1b4b" stop-opacity="0.025"/>
@@ -17,13 +16,48 @@
       <stop offset="100%" stop-color="#090a0f" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Optical lens blur filters on flat-filled discs = authentic photographic bokeh, zero eyeballs -->
-    <filter id="dofDisc" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
-      <feGaussianBlur stdDeviation="2.4"/>
-    </filter>
-    <filter id="dofFirefly" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
-      <feGaussianBlur stdDeviation="1.4"/>
-    </filter>
+    <!-- Zero-filter pre-feathered flat-aperture bokeh discs (0%..68% flat fill, 68%..100% soft optical feather) -->
+    <radialGradient id="discAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#fbbf24" stop-opacity="0.22"/>
+      <stop offset="68%"  stop-color="#fbbf24" stop-opacity="0.22"/>
+      <stop offset="86%"  stop-color="#fbbf24" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="discGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#fde68a" stop-opacity="0.20"/>
+      <stop offset="68%"  stop-color="#fde68a" stop-opacity="0.20"/>
+      <stop offset="86%"  stop-color="#fde68a" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="discIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#a594ff" stop-opacity="0.23"/>
+      <stop offset="68%"  stop-color="#a594ff" stop-opacity="0.23"/>
+      <stop offset="86%"  stop-color="#a594ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#a594ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="discCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#7dd3fc" stop-opacity="0.19"/>
+      <stop offset="68%"  stop-color="#7dd3fc" stop-opacity="0.19"/>
+      <stop offset="86%"  stop-color="#7dd3fc" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Zero-filter pre-feathered firefly glints -->
+    <radialGradient id="ffWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#fef3c7" stop-opacity="0.78"/>
+      <stop offset="42%"  stop-color="#fde68a" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ffSilver" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#f8fafc" stop-opacity="0.72"/>
+      <stop offset="42%"  stop-color="#e0e7ff" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#a594ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ffCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#f0f9ff" stop-opacity="0.72"/>
+      <stop offset="42%"  stop-color="#bae6fd" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
   <style>
@@ -57,48 +91,42 @@
     }
   </style>
 
-  <!-- Pure deep obsidian canvas -->
   <rect width="1600" height="900" fill="#090a0f"/>
   <rect width="1600" height="900" fill="url(#topWash)"/>
 
-  <!-- Subtle far atmospheric washes in outer margins -->
   <ellipse cx="140"  cy="230" rx="220" ry="200" fill="url(#farWarm)"/>
   <ellipse cx="180"  cy="690" rx="240" ry="210" fill="url(#farIris)"/>
   <ellipse cx="1460" cy="250" rx="230" ry="210" fill="url(#farIris)"/>
   <ellipse cx="1420" cy="680" rx="220" ry="200" fill="url(#farWarm)"/>
 
-  <!-- Sparse flat-filled photographic aperture bokeh discs (GPU 60fps, left & right outer margins only) -->
-  <g filter="url(#dofDisc)" class="screen">
-    <!-- Left margin -->
-    <circle class="d1" cx="96"   cy="155" r="18" fill="#fbbf24" fill-opacity="0.22"/>
-    <circle class="d3" cx="145"  cy="192" r="13" fill="#a594ff" fill-opacity="0.24"/>
-    <circle class="d2" cx="72"   cy="385" r="22" fill="#7dd3fc" fill-opacity="0.18"/>
-    <circle class="d4" cx="178"  cy="340" r="14" fill="#fde68a" fill-opacity="0.20"/>
-    <circle class="d1" cx="122"  cy="605" r="19" fill="#a594ff" fill-opacity="0.22"/>
-    <circle class="d2" cx="88"   cy="755" r="15" fill="#fbbf24" fill-opacity="0.22"/>
-    <circle class="d3" cx="215"  cy="790" r="12" fill="#7dd3fc" fill-opacity="0.18"/>
+  <!-- Zero-filter pre-feathered bokeh discs (left & right outer margins only) -->
+  <g class="screen">
+    <circle class="d1" cx="96"   cy="155" r="22" fill="url(#discAmber)"/>
+    <circle class="d3" cx="145"  cy="192" r="17" fill="url(#discIris)"/>
+    <circle class="d2" cx="72"   cy="385" r="26" fill="url(#discCyan)"/>
+    <circle class="d4" cx="178"  cy="340" r="18" fill="url(#discGold)"/>
+    <circle class="d1" cx="122"  cy="605" r="23" fill="url(#discIris)"/>
+    <circle class="d2" cx="88"   cy="755" r="19" fill="url(#discAmber)"/>
+    <circle class="d3" cx="215"  cy="790" r="16" fill="url(#discCyan)"/>
 
-    <!-- Right margin -->
-    <circle class="d2" cx="1498" cy="148" r="20" fill="#7dd3fc" fill-opacity="0.20"/>
-    <circle class="d1" cx="1442" cy="186" r="14" fill="#fde68a" fill-opacity="0.22"/>
-    <circle class="d4" cx="1522" cy="415" r="18" fill="#a594ff" fill-opacity="0.22"/>
-    <circle class="d3" cx="1412" cy="368" r="13" fill="#fbbf24" fill-opacity="0.20"/>
-    <circle class="d1" cx="1485" cy="645" r="21" fill="#fbbf24" fill-opacity="0.20"/>
-    <circle class="d2" cx="1430" cy="692" r="14" fill="#a594ff" fill-opacity="0.22"/>
-    <circle class="d4" cx="1510" cy="805" r="15" fill="#7dd3fc" fill-opacity="0.18"/>
-  </g>
+    <circle class="d2" cx="1498" cy="148" r="24" fill="url(#discCyan)"/>
+    <circle class="d1" cx="1442" cy="186" r="18" fill="url(#discGold)"/>
+    <circle class="d4" cx="1522" cy="415" r="22" fill="url(#discIris)"/>
+    <circle class="d3" cx="1412" cy="368" r="17" fill="url(#discAmber)"/>
+    <circle class="d1" cx="1485" cy="645" r="25" fill="url(#discAmber)"/>
+    <circle class="d2" cx="1430" cy="692" r="18" fill="url(#discIris)"/>
+    <circle class="d4" cx="1510" cy="805" r="19" fill="url(#discCyan)"/>
 
-  <!-- Tiny crisp-soft twinkling firefly sparks -->
-  <g filter="url(#dofFirefly)" class="screen">
-    <circle class="f1" cx="185"  cy="118" r="3.2" fill="#fef3c7" fill-opacity="0.72"/>
-    <circle class="f3" cx="115"  cy="295" r="2.6" fill="#e0e7ff" fill-opacity="0.65"/>
-    <circle class="f2" cx="230"  cy="475" r="3.0" fill="#fde68a" fill-opacity="0.68"/>
-    <circle class="f4" cx="68"   cy="545" r="2.5" fill="#bae6fd" fill-opacity="0.65"/>
-    <circle class="f1" cx="165"  cy="715" r="3.2" fill="#fef3c7" fill-opacity="0.70"/>
-    <circle class="f2" cx="1375" cy="122" r="3.0" fill="#fef3c7" fill-opacity="0.70"/>
-    <circle class="f4" cx="1480" cy="290" r="2.6" fill="#bae6fd" fill-opacity="0.65"/>
-    <circle class="f1" cx="1365" cy="520" r="3.2" fill="#fde68a" fill-opacity="0.68"/>
-    <circle class="f3" cx="1528" cy="575" r="2.5" fill="#e0e7ff" fill-opacity="0.65"/>
-    <circle class="f2" cx="1395" cy="775" r="3.0" fill="#fef3c7" fill-opacity="0.70"/>
+    <!-- Zero-filter twinkling firefly glints -->
+    <circle class="f1" cx="185"  cy="118" r="5.5" fill="url(#ffWarm)"/>
+    <circle class="f3" cx="115"  cy="295" r="4.8" fill="url(#ffSilver)"/>
+    <circle class="f2" cx="230"  cy="475" r="5.2" fill="url(#ffWarm)"/>
+    <circle class="f4" cx="68"   cy="545" r="4.6" fill="url(#ffCyan)"/>
+    <circle class="f1" cx="165"  cy="715" r="5.5" fill="url(#ffWarm)"/>
+    <circle class="f2" cx="1375" cy="122" r="5.2" fill="url(#ffWarm)"/>
+    <circle class="f4" cx="1480" cy="290" r="4.8" fill="url(#ffCyan)"/>
+    <circle class="f1" cx="1365" cy="520" r="5.5" fill="url(#ffWarm)"/>
+    <circle class="f3" cx="1528" cy="575" r="4.6" fill="url(#ffSilver)"/>
+    <circle class="f2" cx="1395" cy="775" r="5.2" fill="url(#ffWarm)"/>
   </g>
 </svg>

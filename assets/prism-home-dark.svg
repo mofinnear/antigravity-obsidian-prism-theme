@@ -16,12 +16,46 @@
       <stop offset="100%" stop-color="#090a0f" stop-opacity="0"/>
     </radialGradient>
 
-    <filter id="hDofDisc" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="650">
-      <feGaussianBlur stdDeviation="2.5"/>
-    </filter>
-    <filter id="hDofFirefly" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="650">
-      <feGaussianBlur stdDeviation="1.4"/>
-    </filter>
+    <radialGradient id="hDiscAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#fbbf24" stop-opacity="0.24"/>
+      <stop offset="68%"  stop-color="#fbbf24" stop-opacity="0.24"/>
+      <stop offset="86%"  stop-color="#fbbf24" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hDiscGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#fde68a" stop-opacity="0.22"/>
+      <stop offset="68%"  stop-color="#fde68a" stop-opacity="0.22"/>
+      <stop offset="86%"  stop-color="#fde68a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hDiscIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#a594ff" stop-opacity="0.24"/>
+      <stop offset="68%"  stop-color="#a594ff" stop-opacity="0.24"/>
+      <stop offset="86%"  stop-color="#a594ff" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#a594ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hDiscCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#7dd3fc" stop-opacity="0.21"/>
+      <stop offset="68%"  stop-color="#7dd3fc" stop-opacity="0.21"/>
+      <stop offset="86%"  stop-color="#7dd3fc" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="hFfWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#fef3c7" stop-opacity="0.78"/>
+      <stop offset="42%"  stop-color="#fde68a" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hFfSilver" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#f8fafc" stop-opacity="0.72"/>
+      <stop offset="42%"  stop-color="#e0e7ff" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#a594ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hFfCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#f0f9ff" stop-opacity="0.72"/>
+      <stop offset="42%"  stop-color="#bae6fd" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
   <style>
@@ -62,31 +96,27 @@
   <ellipse cx="820"  cy="120" rx="280" ry="180" fill="url(#hFarWarm)"/>
   <ellipse cx="1290" cy="180" rx="260" ry="190" fill="url(#hFarIris)"/>
 
-  <!-- Sparse flat-filled photographic aperture bokeh discs across upper Home canvas -->
-  <g filter="url(#hDofDisc)" class="screen">
-    <circle class="d1" cx="170"  cy="135" r="20" fill="#fbbf24" fill-opacity="0.24"/>
-    <circle class="d4" cx="222"  cy="172" r="14" fill="#a594ff" fill-opacity="0.24"/>
-    <circle class="d2" cx="385"  cy="105" r="16" fill="#7dd3fc" fill-opacity="0.22"/>
-    <circle class="d3" cx="560"  cy="210" r="21" fill="#fde68a" fill-opacity="0.22"/>
-    <circle class="d1" cx="615"  cy="242" r="14" fill="#a594ff" fill-opacity="0.22"/>
-    <circle class="d2" cx="790"  cy="115" r="17" fill="#7dd3fc" fill-opacity="0.20"/>
-    <circle class="d4" cx="980"  cy="175" r="19" fill="#fbbf24" fill-opacity="0.24"/>
-    <circle class="d3" cx="1175" cy="118" r="16" fill="#a594ff" fill-opacity="0.24"/>
-    <circle class="d1" cx="1340" cy="165" r="20" fill="#fde68a" fill-opacity="0.22"/>
-    <circle class="d2" cx="1445" cy="128" r="15" fill="#7dd3fc" fill-opacity="0.20"/>
-    <circle class="d3" cx="290"  cy="345" r="15" fill="#7dd3fc" fill-opacity="0.18"/>
-    <circle class="d4" cx="1310" cy="335" r="16" fill="#a594ff" fill-opacity="0.18"/>
-  </g>
+  <g class="screen">
+    <circle class="d1" cx="170"  cy="135" r="24" fill="url(#hDiscAmber)"/>
+    <circle class="d4" cx="222"  cy="172" r="18" fill="url(#hDiscIris)"/>
+    <circle class="d2" cx="385"  cy="105" r="20" fill="url(#hDiscCyan)"/>
+    <circle class="d3" cx="560"  cy="210" r="25" fill="url(#hDiscGold)"/>
+    <circle class="d1" cx="615"  cy="242" r="18" fill="url(#hDiscIris)"/>
+    <circle class="d2" cx="790"  cy="115" r="21" fill="url(#hDiscCyan)"/>
+    <circle class="d4" cx="980"  cy="175" r="23" fill="url(#hDiscAmber)"/>
+    <circle class="d3" cx="1175" cy="118" r="20" fill="url(#hDiscIris)"/>
+    <circle class="d1" cx="1340" cy="165" r="24" fill="url(#hDiscGold)"/>
+    <circle class="d2" cx="1445" cy="128" r="19" fill="url(#hDiscCyan)"/>
+    <circle class="d3" cx="290"  cy="345" r="19" fill="url(#hDiscCyan)"/>
+    <circle class="d4" cx="1310" cy="335" r="20" fill="url(#hDiscIris)"/>
 
-  <!-- Tiny twinkling fireflies -->
-  <g filter="url(#hDofFirefly)" class="screen">
-    <circle class="f1" cx="120"  cy="235" r="3.0" fill="#fef3c7" fill-opacity="0.72"/>
-    <circle class="f3" cx="310"  cy="185" r="2.6" fill="#e0e7ff" fill-opacity="0.65"/>
-    <circle class="f2" cx="465"  cy="140" r="3.2" fill="#fde68a" fill-opacity="0.72"/>
-    <circle class="f4" cx="685"  cy="175" r="2.6" fill="#bae6fd" fill-opacity="0.68"/>
-    <circle class="f1" cx="875"  cy="95"  r="3.2" fill="#fef3c7" fill-opacity="0.74"/>
-    <circle class="f2" cx="1075" cy="225" r="2.8" fill="#fde68a" fill-opacity="0.70"/>
-    <circle class="f3" cx="1255" cy="135" r="3.0" fill="#e0e7ff" fill-opacity="0.68"/>
-    <circle class="f4" cx="1485" cy="245" r="2.8" fill="#fef3c7" fill-opacity="0.70"/>
+    <circle class="f1" cx="120"  cy="235" r="5.2" fill="url(#hFfWarm)"/>
+    <circle class="f3" cx="310"  cy="185" r="4.8" fill="url(#hFfSilver)"/>
+    <circle class="f2" cx="465"  cy="140" r="5.5" fill="url(#hFfWarm)"/>
+    <circle class="f4" cx="685"  cy="175" r="4.8" fill="url(#hFfCyan)"/>
+    <circle class="f1" cx="875"  cy="95"  r="5.5" fill="url(#hFfWarm)"/>
+    <circle class="f2" cx="1075" cy="225" r="5.0" fill="url(#hFfWarm)"/>
+    <circle class="f3" cx="1255" cy="135" r="5.2" fill="url(#hFfSilver)"/>
+    <circle class="f4" cx="1485" cy="245" r="5.0" fill="url(#hFfWarm)"/>
   </g>
 </svg>

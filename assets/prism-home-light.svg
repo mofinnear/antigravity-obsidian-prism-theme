@@ -4,48 +4,43 @@
       <stop offset="0%" stop-color="#6366f1" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#f7f8fb" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="lhBokehIris" cx="42%" cy="38%" r="54%">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.18"/>
-      <stop offset="60%" stop-color="#6366f1" stop-opacity="0.15"/>
-      <stop offset="88%" stop-color="#6366f1" stop-opacity="0.26"/>
+    <radialGradient id="lhDiscIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#6366f1" stop-opacity="0.17"/>
+      <stop offset="68%"  stop-color="#6366f1" stop-opacity="0.17"/>
+      <stop offset="86%"  stop-color="#6366f1" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="lhBokehCyan" cx="44%" cy="36%" r="54%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
-      <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.13"/>
-      <stop offset="88%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <radialGradient id="lhDiscCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#0ea5e9" stop-opacity="0.16"/>
+      <stop offset="68%"  stop-color="#0ea5e9" stop-opacity="0.16"/>
+      <stop offset="86%"  stop-color="#0ea5e9" stop-opacity="0.07"/>
       <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="lhBokehWarm" cx="40%" cy="40%" r="54%">
-      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.18"/>
-      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.13"/>
-      <stop offset="88%" stop-color="#f59e0b" stop-opacity="0.22"/>
+    <radialGradient id="lhDiscWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="68%"  stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="86%"  stop-color="#f59e0b" stop-opacity="0.07"/>
       <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
     </radialGradient>
-    <filter id="lhDofMid" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="700">
-      <feGaussianBlur stdDeviation="2.5"/>
-    </filter>
   </defs>
   <style>
     @keyframes bokehFloat {
-      0%, 100% { opacity: 0.42; transform: translate(0px, 0px) scale(0.96); }
-      50%      { opacity: 0.92; transform: translate(6px, -8px) scale(1.04); }
+      0%, 100% { opacity: 0.38; transform: translate(0px, 0px); }
+      50%      { opacity: 0.90; transform: translate(5px, -8px); }
     }
-    .b1 { animation: bokehFloat 9.4s ease-in-out -1.0s infinite; transform-box: fill-box; transform-origin: center; }
-    .b2 { animation: bokehFloat 11.0s ease-in-out -4.2s infinite; transform-box: fill-box; transform-origin: center; }
-    .b3 { animation: bokehFloat 8.8s ease-in-out -2.6s infinite; transform-box: fill-box; transform-origin: center; }
+    .b1 { animation: bokehFloat 9.4s ease-in-out -1.0s infinite; }
+    .b2 { animation: bokehFloat 11.0s ease-in-out -4.2s infinite; }
+    .b3 { animation: bokehFloat 8.8s ease-in-out -2.6s infinite; }
     @media (prefers-reduced-motion: reduce) {
       .b1, .b2, .b3 { animation: none; opacity: 0.55; }
     }
   </style>
   <rect width="1600" height="900" fill="#f7f8fb"/>
   <ellipse cx="800" cy="30" rx="820" ry="380" fill="url(#lhBg)"/>
-  <g filter="url(#lhDofMid)">
-    <circle class="b1" cx="185"  cy="135" r="36" fill="url(#lhBokehWarm)"/>
-    <circle class="b3" cx="235"  cy="170" r="28" fill="url(#lhBokehIris)"/>
-    <circle class="b2" cx="495"  cy="185" r="36" fill="url(#lhBokehCyan)"/>
-    <circle class="b1" cx="855"  cy="145" r="34" fill="url(#lhBokehWarm)"/>
-    <circle class="b3" cx="1095" cy="120" r="36" fill="url(#lhBokehIris)"/>
-    <circle class="b2" cx="1340" cy="160" r="34" fill="url(#lhBokehCyan)"/>
-  </g>
+  <circle class="b1" cx="185"  cy="135" r="25" fill="url(#lhDiscWarm)"/>
+  <circle class="b3" cx="235"  cy="170" r="20" fill="url(#lhDiscIris)"/>
+  <circle class="b2" cx="495"  cy="185" r="25" fill="url(#lhDiscCyan)"/>
+  <circle class="b1" cx="855"  cy="145" r="24" fill="url(#lhDiscWarm)"/>
+  <circle class="b3" cx="1095" cy="120" r="25" fill="url(#lhDiscIris)"/>
+  <circle class="b2" cx="1340" cy="160" r="24" fill="url(#lhDiscCyan)"/>
 </svg>
