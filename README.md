@@ -51,4 +51,4 @@ obsidian-prism-theme/
 
 ## License
 
-MIT
+[AI Equilibrium License 1.0 (AEL-1.0)](LICENSE) ([spec](https://github.com/mofinnear/ai-equilibrium-license))
